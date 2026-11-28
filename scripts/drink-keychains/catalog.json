@@ -1,0 +1,72 @@
+[
+  {
+    "id": "kopi-drink-keychain",
+    "title": "Kopi Drink Keychain",
+    "description": "A solid miniature drink keychain with raised lettering and an integrated loop.",
+    "dimensions": "27.1 × 27.5 × 34.5 mm · solid keychain",
+    "status": "Printable prototype",
+    "updated": true,
+    "printNote": "Open the 3MF as a project in Bambu Studio and match the named PLA colours to your AMS Lite spools. Print upright at 100% scale. Add a metal split ring through the printed eyelet. The metal ring and display stand are not included. Test loop strength and fit before use.",
+    "stl": "/singapore-products/kopi-drink-keychain/kopi-drink-keychain.stl",
+    "threemf": "/singapore-products/kopi-drink-keychain/kopi-drink-keychain.3mf",
+    "blend": "/singapore-products/kopi-drink-keychain/kopi-drink-keychain.blend",
+    "preview": "/singapore-products/kopi-drink-keychain/kopi-drink-keychain.png",
+    "viewer": "/singapore-products/kopi-drink-keychain/viewer.html"
+  },
+  {
+    "id": "teh-drink-keychain",
+    "title": "Teh Drink Keychain",
+    "description": "A solid miniature drink keychain with raised lettering and an integrated loop.",
+    "dimensions": "27.1 × 27.5 × 34.5 mm · solid keychain",
+    "status": "Printable prototype",
+    "updated": true,
+    "printNote": "Open the 3MF as a project in Bambu Studio and match the named PLA colours to your AMS Lite spools. Print upright at 100% scale. Add a metal split ring through the printed eyelet. The metal ring and display stand are not included. Test loop strength and fit before use.",
+    "stl": "/singapore-products/teh-drink-keychain/teh-drink-keychain.stl",
+    "threemf": "/singapore-products/teh-drink-keychain/teh-drink-keychain.3mf",
+    "blend": "/singapore-products/teh-drink-keychain/teh-drink-keychain.blend",
+    "preview": "/singapore-products/teh-drink-keychain/teh-drink-keychain.png",
+    "viewer": "/singapore-products/teh-drink-keychain/viewer.html"
+  },
+  {
+    "id": "bandung-drink-keychain",
+    "title": "Bandung Drink Keychain",
+    "description": "A solid miniature drink keychain with raised lettering and an integrated loop.",
+    "dimensions": "27.2 × 27.6 × 37.0 mm · solid keychain",
+    "status": "Printable prototype",
+    "updated": true,
+    "printNote": "Open the 3MF as a project in Bambu Studio and match the named PLA colours to your AMS Lite spools. Print upright at 100% scale. Add a metal split ring through the printed eyelet. The metal ring and display stand are not included. Test loop strength and fit before use.",
+    "stl": "/singapore-products/bandung-drink-keychain/bandung-drink-keychain.stl",
+    "threemf": "/singapore-products/bandung-drink-keychain/bandung-drink-keychain.3mf",
+    "blend": "/singapore-products/bandung-drink-keychain/bandung-drink-keychain.blend",
+    "preview": "/singapore-products/bandung-drink-keychain/bandung-drink-keychain.png",
+    "viewer": "/singapore-products/bandung-drink-keychain/viewer.html"
+  },
+  {
+    "id": "cola-can-keychain",
+    "title": "Cola Can Keychain",
+    "description": "A solid miniature drink keychain with raised lettering and an integrated loop.",
+    "dimensions": "22.6 × 24.5 × 38.5 mm · solid keychain",
+    "status": "Printable prototype",
+    "updated": true,
+    "printNote": "Open the 3MF as a project in Bambu Studio and match the named PLA colours to your AMS Lite spools. Print upright at 100% scale. Add a metal split ring through the printed eyelet. The metal ring and display stand are not included. Test loop strength and fit before use. Tree supports are enabled for the can details. Remove supports and check the eyelet after printing.",
+    "stl": "/singapore-products/cola-can-keychain/cola-can-keychain.stl",
+    "threemf": "/singapore-products/cola-can-keychain/cola-can-keychain.3mf",
+    "blend": "/singapore-products/cola-can-keychain/cola-can-keychain.blend",
+    "preview": "/singapore-products/cola-can-keychain/cola-can-keychain.png",
+    "viewer": "/singapore-products/cola-can-keychain/viewer.html"
+  },
+  {
+    "id": "root-beer-can-keychain",
+    "title": "Root Beer Can Keychain",
+    "description": "A solid miniature drink keychain with raised lettering and an integrated loop.",
+    "dimensions": "22.7 × 24.4 × 38.5 mm · solid keychain",
+    "status": "Printable prototype",
+    "updated": true,
+    "printNote": "Open the 3MF as a project in Bambu Studio and match the named PLA colours to your AMS Lite spools. Print upright at 100% scale. Add a metal split ring through the printed eyelet. The metal ring and display stand are not included. Test loop strength and fit before use. Tree supports are enabled for the can details. Remove supports and check the eyelet after printing.",
+    "stl": "/singapore-products/root-beer-can-keychain/root-beer-can-keychain.stl",
+    "threemf": "/singapore-products/root-beer-can-keychain/root-beer-can-keychain.3mf",
+    "blend": "/singapore-products/root-beer-can-keychain/root-beer-can-keychain.blend",
+    "preview": "/singapore-products/root-beer-can-keychain/root-beer-can-keychain.png",
+    "viewer": "/singapore-products/root-beer-can-keychain/viewer.html"
+  }
+]

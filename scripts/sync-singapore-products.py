@@ -14,15 +14,18 @@ copy = {
 styles = '''<style>:root{--font-size-base:12px;--foreground:#253b35;--muted-foreground:#748071}*{box-sizing:border-box}body{margin:0;background:#fdfbf6;color:#253b35;font:11px/1.5 Arial,sans-serif}.btn{font:inherit;color:#405749;border:1px solid #d8ddd2;border-radius:5px;background:#f8f7f0;padding:6px 9px;cursor:pointer;min-height:32px}.btn:hover{background:#e8eddf}.btn:focus-visible{outline:2px solid #ad4939;outline-offset:2px}.text-small{font-size:10px}@media(pointer:coarse){.btn{min-height:44px}}@media(max-width:350px){.btn{padding:6px}}
 </style>'''
 products = {p['id']: p for p in json.loads((source / 'gallery-assets.json').read_text())}
-clickers = {}
+generated_products = {}
 for filename in ('product.json', 'iced-gem.json', 'pineapple-tart.json', 'ang-ku-kueh.json', 'mini-dumpling.json'):
     clicker = json.loads((Path(__file__).parent / 'kopitiam-clicker' / filename).read_text())
-    clickers[clicker['id']] = clicker
-assert set(order) - clickers.keys() <= products.keys(), 'Missing gallery exports'
+    generated_products[clicker['id']] = clicker
+drinks = json.loads((Path(__file__).parent / 'drink-keychains' / 'catalog.json').read_text())
+order.extend(p['id'] for p in drinks)
+generated_products.update({p['id']: p for p in drinks})
+assert set(order) - generated_products.keys() <= products.keys(), 'Missing gallery exports'
 catalog = []
 for slug in order:
-    if slug in clickers:
-        clicker = clickers[slug]
+    if slug in generated_products:
+        clicker = generated_products[slug]
         for key in ('stl', 'blend', 'preview', 'viewer', 'threemf', 'stlParts'):
             if key in clicker:
                 assert (target.parent / clicker[key].lstrip('/')).is_file(), clicker[key]

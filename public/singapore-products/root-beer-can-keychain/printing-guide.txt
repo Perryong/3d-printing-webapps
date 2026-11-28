@@ -1,0 +1,8 @@
+Root Beer Can Keychain
+
+Open the 3MF as a project in Bambu Studio and match the named PLA colours to your AMS Lite spools. Print upright at 100% scale. Add a metal split ring through the printed eyelet. The metal ring and display stand are not included. Test loop strength and fit before use. Tree supports are enabled for the can details. Remove supports and check the eyelet after printing.
+
+Filaments:
+1. Root beer brown
+2. Porcelain cream
+3. Printed can top grey

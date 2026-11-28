@@ -100,7 +100,7 @@ test('original dumpling has colour downloads and opens in the workspace', async 
   await expect(card.getByRole('link', { name: /multipart 3MF/ })).toHaveAttribute('href', '/singapore-products/mini-dumpling-clicker/mini-dumpling-clicker.3mf');
   await expect(card.getByRole('link', { name: /separate STL parts/ })).toHaveAttribute('href', '/singapore-products/mini-dumpling-clicker/mini-dumpling-stl-parts.zip');
   await expect(card.getByRole('link', { name: /MakerWorld/ })).toHaveCount(0);
-  await expect(page.getByRole('article')).toHaveCount(9);
+  await expect(page.getByRole('article')).toHaveCount(14);
   await card.getByRole('link', { name: /Open .* in print workspace/ }).click();
   await expect(page.getByRole('combobox', { name: 'Selected file' }).locator('option:checked')).toHaveText('mini-dumpling-clicker.stl');
   await expect(page.locator('.viewer-dimension').filter({hasText:'W 79.97 mm'})).toBeVisible();
@@ -108,4 +108,29 @@ test('original dumpling has colour downloads and opens in the workspace', async 
   await expect(page).toHaveURL(/#mini-dumpling-clicker$/);
   await expect(card).toBeFocused();
   await expect(card).toBeInViewport();
+});
+
+
+test('drink keychains have downloads and open the matching STL', async ({ page }) => {
+  const drinks = [
+    ['kopi-drink-keychain', 'Kopi Drink Keychain'],
+    ['teh-drink-keychain', 'Teh Drink Keychain'],
+    ['bandung-drink-keychain', 'Bandung Drink Keychain'],
+    ['cola-can-keychain', 'Cola Can Keychain'],
+    ['root-beer-can-keychain', 'Root Beer Can Keychain'],
+  ];
+  for (const [id, title] of drinks) {
+    await page.goto(`/singapore-gallery#${id}`);
+    const card = page.getByRole('article', { name: title, exact: true });
+    await expect(card).toBeInViewport();
+    await expect(card.locator('iframe')).toHaveAttribute('src', `/singapore-products/${id}/viewer.html`);
+    await expect(card.getByRole('link', { name: `Download ${title} multipart 3MF` })).toHaveAttribute('href', `/singapore-products/${id}/${id}.3mf`);
+    await expect(card.locator('.sg-description, .sg-print-note, .sg-badge')).toHaveCount(0);
+    await card.getByRole('link', { name: `Open ${title} in print workspace` }).click();
+    await expect(page.getByRole('combobox', { name: 'Selected file' }).locator('option:checked')).toHaveText(`${id}.stl`);
+    await expect(page.locator('.viewer-dimension').first()).toBeVisible();
+    await page.getByRole('link', { name: 'Back to collection' }).click();
+    await expect(card).toBeFocused();
+    await expect(card).toBeInViewport();
+  }
 });
