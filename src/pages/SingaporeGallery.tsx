@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowDown, ArrowLeft, ArrowUpRight, Box, Download } from "lucide-react";
 import "./SingaporeGallery.css";
 
-interface Product {
+interface LocalProduct {
   id: string;
   title: string;
   dimensions: string;
@@ -16,11 +16,22 @@ interface Product {
   threemf?: string;
   stlParts?: string;
   stlLabel?: string;
-  watchFit?: [string, string][];
-  sizingImage?: string;
   updated: boolean;
   printNote: string;
 }
+
+interface CreatorProduct {
+  id: string;
+  title: string;
+  status: "Creator design";
+  creator: string;
+  sourceUrl: string;
+  description: string;
+  printNote: string;
+  updated: boolean;
+}
+
+type Product = LocalProduct | CreatorProduct;
 
 export default function SingaporeGallery() {
   const { hash } = useLocation();
@@ -74,7 +85,21 @@ export default function SingaporeGallery() {
           <div className="sg-section-heading"><h2 id="collection-title">The collection</h2><p>Drag to rotate · scroll to zoom · download to make</p></div>
           {failed ? <p role="alert">The collection could not load. <button onClick={() => window.location.reload()}>Reload the page</button></p> : products.length === 0 ? <p role="status">Loading the collection…</p> : null}
           <div className="sg-grid">
-            {products.map((product, index) => (
+            {products.map((product, index) => product.status === "Creator design" ? (
+              <article className="sg-product sg-creator-product" key={product.id} id={product.id} tabIndex={-1} aria-labelledby={`title-${product.id}`}>
+                <div className="sg-product-top"><span className="sg-index">{String(index + 1).padStart(2, "0")}</span><span className="sg-badge">Creator design</span></div>
+                <div className="sg-creator-intro">
+                  <p className="sg-eyebrow">From the maker community</p>
+                  <h3 id={`title-${product.id}`}>{product.title}</h3>
+                  <p className="sg-creator-credit">By {product.creator}</p>
+                </div>
+                <div className="sg-product-body">
+                  <p className="sg-description">{product.description}</p>
+                  <p className="sg-print-note">{product.printNote}</p>
+                  <a className="sg-open-model" href={product.sourceUrl} target="_blank" rel="noreferrer">View files on MakerWorld <ArrowUpRight size={16} /></a>
+                </div>
+              </article>
+            ) : (
               <article className="sg-product" key={product.id} id={product.id} tabIndex={-1} aria-labelledby={`title-${product.id}`}>
                 <div className="sg-product-top"><span className="sg-index">{String(index + 1).padStart(2, "0")}</span><span className={product.updated ? "sg-badge sg-new" : "sg-badge"}>{product.updated ? "New design" : product.status === "Concept only" ? "Concept" : "Prototype"}</span></div>
                 <iframe className="sg-viewer" src={product.viewer} title={`Interactive 3D view of ${product.title}`} loading="lazy" sandbox="allow-scripts" />
@@ -82,19 +107,6 @@ export default function SingaporeGallery() {
                   <p className="sg-dimensions">{product.dimensions}</p>
                   <h3 id={`title-${product.id}`}>{product.title}</h3>
                   <p className="sg-description">{product.description}</p>
-                  {product.watchFit && (
-                    <div className="sg-coin-fit">
-                      <table>
-                        <caption>Proposed watch fit</caption>
-                        <tbody>
-                          {product.watchFit.map(([label, value]) => (
-                            <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>
-                          ))}
-                        </tbody>
-                      </table>
-                      {product.sizingImage && <a href={product.sizingImage} target="_blank" rel="noreferrer">View sizing illustration</a>}
-                    </div>
-                  )}
                   {product.id === "wafer-coin-collector" && (
                     <div className="sg-coin-fit">
                       <table>

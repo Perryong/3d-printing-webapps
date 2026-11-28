@@ -42,32 +42,32 @@ test('inspection modes, dimensions, files, fullscreen and invalid STL', async ({
 
 test('dropping a collection STL on the workspace opens its 3D preview', async ({page}) => {
   await page.goto('/');
-  const filePath = '/singapore-products/dragon-playground-watch-holder/dragon-playground-watch-holder.stl';
+  const filePath = '/singapore-products/pineapple-tart-clicker/pineapple-tart-clicker.stl';
   const transfer = await page.evaluateHandle(async path => {
     const response = await fetch(path);
     if (!response.ok) throw Error('Missing STL fixture');
     const data = new DataTransfer();
-    data.items.add(new File([await response.blob()], 'dragon-holder.stl'));
+    data.items.add(new File([await response.blob()], 'pineapple-tart.stl'));
     return data;
   }, filePath);
   const target = page.getByRole('heading', {name: 'Drop an STL to view it in 3D'});
   await target.dispatchEvent('dragover', {dataTransfer: transfer});
   await target.dispatchEvent('drop', {dataTransfer: transfer});
-  await expect(page.getByRole('combobox', {name: 'Selected file'}).locator('option:checked')).toHaveText('dragon-holder.stl');
-  await expect(page.locator('.viewer-dimension').filter({hasText:'W 113.00 mm'})).toBeVisible();
+  await expect(page.getByRole('combobox', {name: 'Selected file'}).locator('option:checked')).toHaveText('pineapple-tart.stl');
+  await expect(page.locator('.viewer-dimension').filter({hasText:'W 81.72 mm'})).toBeVisible();
 });
 
 test('gallery opens its product in the workspace and survives refresh', async ({page}) => {
   await page.goto('/singapore-gallery');
-  await page.getByRole('link', {name:'Open Dragon Playground Watch Holder in print workspace'}).click();
-  const width = page.locator('.viewer-dimension').filter({hasText:'W 113.00 mm'});
+  await page.getByRole('link', {name:'Open Pineapple Tart Keycap Clicker in print workspace'}).click();
+  const width = page.locator('.viewer-dimension').filter({hasText:'W 81.72 mm'});
   await expect(width).toBeVisible();
   await page.reload();
   await expect(width).toBeVisible();
-  await expect(page.getByRole('combobox',{name:'Selected file'}).locator('option:checked')).toHaveText('dragon-playground-watch-holder.stl');
+  await expect(page.getByRole('combobox',{name:'Selected file'}).locator('option:checked')).toHaveText('pineapple-tart-clicker.stl');
   await page.getByRole('link', {name: 'Back to collection'}).click();
-  await expect(page).toHaveURL(/\/singapore-gallery#dragon-playground-watch-holder$/);
-  const card = page.getByRole('article', {name: 'Dragon Playground Watch Holder'});
+  await expect(page).toHaveURL(/\/singapore-gallery#pineapple-tart-clicker$/);
+  const card = page.getByRole('article', {name: 'Pineapple Tart Keycap Clicker'});
   await expect(card).toBeFocused();
   await expect(card).toBeInViewport();
 });
@@ -89,4 +89,17 @@ test('settings controls stay reachable without overlapping the viewer', async ({
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('selectedProfiles')!).material)).toBe('TPU');
   await toggle.click();
   await expect(viewer).toBeInViewport();
+});
+
+
+test('creator design opens MakerWorld without local downloads', async ({ page }) => {
+  await page.goto('/singapore-gallery#mini-dumpling-clicker');
+  const card = page.getByRole('article', { name: 'Mini Dumpling Clicker Fidget Toy' });
+  await expect(card).toBeInViewport();
+  await expect(card.getByText('By CritterCRAFT')).toBeVisible();
+  await expect(card.getByRole('link', { name: 'View files on MakerWorld' })).toHaveAttribute('href', 'https://makerworld.com/en/models/2856174-mini-dumpling-clicker-fidget-toy');
+  await expect(card.locator('iframe, a[download]')).toHaveCount(0);
+  await expect(page.getByRole('article')).toHaveCount(12);
+  await expect(page.getByRole('article', { name: 'Dragon Playground Watch Holder' })).toHaveCount(0);
+  await expect(page.getByRole('article', { name: 'HDB Block Pencil Pot' })).toHaveCount(0);
 });
