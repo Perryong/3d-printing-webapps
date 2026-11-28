@@ -70,36 +70,6 @@
     "viewer": "/singapore-products/peranakan-coaster/viewer.html"
   },
   {
-    "id": "hawker-bakes-clicker",
-    "title": "Hawker Bakes Keycap Clicker",
-    "description": "A slice missing from the pandan chiffon reveals its green crumb. Swap the cake for a fluted egg tart with a golden custard centre. Both press onto the same kopitiam saucer switch.",
-    "dimensions": "40.4 × 36 mm base · 31.2 mm chiffon · 31.6 mm tart across",
-    "status": "Printable prototype",
-    "updated": true,
-    "printNote": "The colour 3MF includes a saucer and two caps. Already have the Kopitiam Clicker? Print just a cap and press it onto your existing full-height MX-style switch. Match pandan green, golden brown, custard yellow and jade to your AMS Lite spools. Test the stem fit before use.",
-    "stlLabel": "Print set · STL",
-    "stl": "/singapore-products/hawker-bakes-clicker/hawker-bakes-clicker.stl",
-    "blend": "/singapore-products/hawker-bakes-clicker/hawker-bakes-clicker.blend",
-    "preview": "/singapore-products/hawker-bakes-clicker/hawker-bakes-clicker.png",
-    "threemf": "/singapore-products/hawker-bakes-clicker/hawker-bakes-clicker.3mf",
-    "viewer": "/singapore-products/hawker-bakes-clicker/viewer.html"
-  },
-  {
-    "id": "kaya-toast-egg-clicker",
-    "title": "Kaya Toast & Soft-Boiled Egg Keycap Clicker",
-    "description": "A kopitiam breakfast in miniature. Press the grill-marked toast with pandan kaya and butter, or swap in a soft-boiled egg with a golden yolk and a splash of soy sauce.",
-    "dimensions": "40.4 × 36 mm saucer · 33.8 mm egg dish across",
-    "status": "Printable prototype",
-    "updated": true,
-    "printNote": "Open the colour 3MF as a project in Bambu Studio. Match filaments 1–4 to green, brown, cream and yellow on your AMS Lite. If you already have the saucer and full-height MX-style switch from the Kopitiam or Hawker Bakes clicker, select just the caps to print. For a new set, add a switch and a split ring. Test the stem fit after printing.",
-    "stlLabel": "Print set · STL",
-    "stl": "/singapore-products/kaya-toast-egg-clicker/kaya-toast-egg-clicker.stl",
-    "blend": "/singapore-products/kaya-toast-egg-clicker/kaya-toast-egg-clicker.blend",
-    "preview": "/singapore-products/kaya-toast-egg-clicker/kaya-toast-egg-clicker.png",
-    "threemf": "/singapore-products/kaya-toast-egg-clicker/kaya-toast-egg-clicker.3mf",
-    "viewer": "/singapore-products/kaya-toast-egg-clicker/viewer.html"
-  },
-  {
     "id": "iced-gem-biscuit-clicker",
     "title": "Iced Gem Biscuit Keycap Clicker",
     "description": "A biscuit-tin favourite on a keyring. A twist of pink icing sits on a scalloped golden biscuit, with ten little dimples around the edge.",
@@ -113,21 +83,6 @@
     "preview": "/singapore-products/iced-gem-biscuit-clicker/iced-gem-biscuit-clicker.png",
     "threemf": "/singapore-products/iced-gem-biscuit-clicker/iced-gem-biscuit-clicker.3mf",
     "viewer": "/singapore-products/iced-gem-biscuit-clicker/viewer.html"
-  },
-  {
-    "id": "curry-puff-clicker",
-    "title": "Curry Puff Keycap Clicker",
-    "description": "A golden crescent with curved pastry layers and a row of folded crimps along its toasted edge. Press the puff on its jade saucer for a hawker snack that clicks.",
-    "dimensions": "40.4 × 36 mm saucer · 39.7 mm puff width · 23.3 mm cap height",
-    "status": "Printable prototype",
-    "updated": true,
-    "printNote": "Open the 3MF as a project in Bambu Studio. Match filaments 1–3 to jade, pastry gold and toasted brown on your AMS Lite. The crimped seam has its own colour assignment. Tree supports are enabled for the cap. Remove them and clear the stem socket before assembly. If you already have the saucer and full-height MX-style switch, print just the cap. For a new set, add a switch and a split ring.",
-    "stlLabel": "Print set · STL",
-    "stl": "/singapore-products/curry-puff-clicker/curry-puff-clicker.stl",
-    "blend": "/singapore-products/curry-puff-clicker/curry-puff-clicker.blend",
-    "preview": "/singapore-products/curry-puff-clicker/curry-puff-clicker.png",
-    "threemf": "/singapore-products/curry-puff-clicker/curry-puff-clicker.3mf",
-    "viewer": "/singapore-products/curry-puff-clicker/viewer.html"
   },
   {
     "id": "pineapple-tart-clicker",

@@ -100,7 +100,7 @@ test('original dumpling has colour downloads and opens in the workspace', async 
   await expect(card.getByRole('link', { name: /multipart 3MF/ })).toHaveAttribute('href', '/singapore-products/mini-dumpling-clicker/mini-dumpling-clicker.3mf');
   await expect(card.getByRole('link', { name: /separate STL parts/ })).toHaveAttribute('href', '/singapore-products/mini-dumpling-clicker/mini-dumpling-stl-parts.zip');
   await expect(card.getByRole('link', { name: /MakerWorld/ })).toHaveCount(0);
-  await expect(page.getByRole('article')).toHaveCount(12);
+  await expect(page.getByRole('article')).toHaveCount(9);
   await card.getByRole('link', { name: /Open .* in print workspace/ }).click();
   await expect(page.getByRole('combobox', { name: 'Selected file' }).locator('option:checked')).toHaveText('mini-dumpling-clicker.stl');
   await expect(page.locator('.viewer-dimension').filter({hasText:'W 79.97 mm'})).toBeVisible();
