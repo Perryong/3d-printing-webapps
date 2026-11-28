@@ -7,7 +7,6 @@ interface Product {
   id: string;
   title: string;
   dimensions: string;
-  status: "Printable prototype" | "Concept only";
   viewer: string;
   preview: string;
   blend: string;
@@ -16,7 +15,6 @@ interface Product {
   stlParts?: string;
   stlLabel?: string;
   updated: boolean;
-  printNote: string;
 }
 
 export default function SingaporeGallery() {
@@ -71,45 +69,18 @@ export default function SingaporeGallery() {
           <div className="sg-section-heading"><h2 id="collection-title">The collection</h2><p>Drag to rotate · scroll to zoom · download to make</p></div>
           {failed ? <p role="alert">The collection could not load. <button onClick={() => window.location.reload()}>Reload the page</button></p> : products.length === 0 ? <p role="status">Loading the collection…</p> : null}
           <div className="sg-grid">
-            {products.map((product, index) => (
+            {products.map(product => (
               <article className="sg-product" key={product.id} id={product.id} tabIndex={-1} aria-labelledby={`title-${product.id}`}>
-                <div className="sg-product-top"><span className="sg-index">{String(index + 1).padStart(2, "0")}</span><span className={product.updated ? "sg-badge sg-new" : "sg-badge"}>{product.updated ? "New design" : product.status === "Concept only" ? "Concept" : "Prototype"}</span></div>
                 <iframe className="sg-viewer" src={product.viewer} title={`Interactive 3D view of ${product.title}`} loading="lazy" sandbox="allow-scripts" />
                 <div className="sg-product-body">
                   <p className="sg-dimensions">{product.dimensions}</p>
                   <h3 id={`title-${product.id}`}>{product.title}</h3>
-                  {product.id === "wafer-coin-collector" && (
-                    <div className="sg-coin-fit">
-                      <table>
-                        <caption>Singapore Third Series coin fit (mm)</caption>
-                        <thead><tr><th scope="col">Coin</th><th scope="col">Diameter</th><th scope="col">Thickness</th><th scope="col">Well diameter</th></tr></thead>
-                        <tbody>
-                          {[
-                            ["$1", "24.65", "2.50", "25.45"],
-                            ["50¢", "23.00", "2.45", "23.80"],
-                            ["20¢", "21.00", "1.72", "21.80"],
-                            ["10¢", "18.50", "1.38", "19.30"],
-                          ].map(([coin, diameter, thickness, well]) => (
-                            <tr key={coin}><th scope="row">{coin}</th><td>{diameter}</td><td>{thickness}</td><td>{well}</td></tr>
-                          ))}
-                        </tbody>
-                      </table>
-                      <a href="https://www.mas.gov.sg/currency/circulation-currency/circulation-currency-coins">MAS coin specifications · 2013 series</a>
-                    </div>
-                  )}
-                  <p className="sg-print-note">{product.printNote}</p>
-                  {product.stl && (
-                    <Link className="sg-open-model" to={`/?product=${encodeURIComponent(product.id)}`}
-                      aria-label={`Open ${product.title} in print workspace`}>
-                      Open in print workspace <ArrowUpRight size={16} />
-                    </Link>
-                  )}
                   <div className="sg-downloads">
                     {product.threemf && <a href={product.threemf} download className="sg-stl" aria-label={`Download ${product.title} multipart 3MF`}><Download size={15} /> Colour parts · 3MF</a>}
                     {product.stlParts && <a href={product.stlParts} download aria-label={`Download ${product.title} separate STL parts`}>STL parts · ZIP <Download size={15} /></a>}
-                    {product.stl ? <a href={product.stl} download className="sg-stl" aria-label={`Download ${product.title} STL file`}><Download size={15} /> {product.stlLabel ?? (product.stlParts ? "Single STL" : "STL file")}</a> : <span className="sg-concept-note">Visual concept · no print file</span>}
+                    {product.stl && <a href={product.stl} download className="sg-stl" aria-label={`Download ${product.title} STL file`}><Download size={15} /> {product.stlLabel ?? (product.stlParts ? "Single STL" : "STL file")}</a>}
                     <a href={product.blend} download aria-label={`Download ${product.title} Blender file`}>Blender <ArrowDown size={13} /></a>
-                    <a href={product.preview} target="_blank" rel="noreferrer" aria-label={`View rendered image of ${product.title}`}><ArrowUpRight size={16} /><span className="sr-only">Rendered image</span></a>
+                    <a href={product.preview} download aria-label={`Download ${product.title} rendered image`}>Image <ArrowDown size={13} /></a>
                   </div>
                 </div>
               </article>

@@ -57,9 +57,8 @@ test('dropping a collection STL on the workspace opens its 3D preview', async ({
   await expect(page.locator('.viewer-dimension').filter({hasText:'W 81.72 mm'})).toBeVisible();
 });
 
-test('gallery opens its product in the workspace and survives refresh', async ({page}) => {
-  await page.goto('/singapore-gallery');
-  await page.getByRole('link', {name:'Open Pineapple Tart Keycap Clicker in print workspace'}).click();
+test('shared product workspace URL survives refresh and returns to its gallery card', async ({page}) => {
+  await page.goto('/?product=pineapple-tart-clicker');
   const width = page.locator('.viewer-dimension').filter({hasText:'W 81.72 mm'});
   await expect(width).toBeVisible();
   await page.reload();
@@ -92,7 +91,7 @@ test('settings controls stay reachable without overlapping the viewer', async ({
 });
 
 
-test('original dumpling has colour downloads and opens in the workspace', async ({ page }) => {
+test('original dumpling has colour downloads and a working shared workspace URL', async ({ page }) => {
   await page.goto('/singapore-gallery#mini-dumpling-clicker');
   const card = page.getByRole('article', { name: 'Mini Dumpling Keycap Clicker' });
   await expect(card).toBeInViewport();
@@ -101,7 +100,7 @@ test('original dumpling has colour downloads and opens in the workspace', async 
   await expect(card.getByRole('link', { name: /separate STL parts/ })).toHaveAttribute('href', '/singapore-products/mini-dumpling-clicker/mini-dumpling-stl-parts.zip');
   await expect(card.getByRole('link', { name: /MakerWorld/ })).toHaveCount(0);
   await expect(page.getByRole('article')).toHaveCount(9);
-  await card.getByRole('link', { name: /Open .* in print workspace/ }).click();
+  await page.goto('/?product=mini-dumpling-clicker');
   await expect(page.getByRole('combobox', { name: 'Selected file' }).locator('option:checked')).toHaveText('mini-dumpling-clicker.stl');
   await expect(page.locator('.viewer-dimension').filter({hasText:'W 79.97 mm'})).toBeVisible();
   await page.getByRole('link', { name: 'Back to collection' }).click();
