@@ -8,7 +8,6 @@ interface Product {
   title: string;
   dimensions: string;
   status: "Printable prototype" | "Concept only";
-  description: string;
   viewer: string;
   preview: string;
   blend: string;
@@ -79,7 +78,6 @@ export default function SingaporeGallery() {
                 <div className="sg-product-body">
                   <p className="sg-dimensions">{product.dimensions}</p>
                   <h3 id={`title-${product.id}`}>{product.title}</h3>
-                  <p className="sg-description">{product.description}</p>
                   {product.id === "wafer-coin-collector" && (
                     <div className="sg-coin-fit">
                       <table>
