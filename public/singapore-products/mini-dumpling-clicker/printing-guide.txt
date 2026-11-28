@@ -1,0 +1,14 @@
+ORIGINAL MINI DUMPLING CLICKER
+Print the steamer base and dumpling cap at 100% scale in millimetres.
+Use the 3MF for colours: 1 light bamboo, 2 dark bands, 3 cream dough.
+Open as a project in Bambu Studio. Match these to your AMS Lite spools.
+A1 0.4 mm nozzle, 0.20 mm layers, PLA. Slice and inspect before printing.
+Both parts print flat, cap socket facing down. Check the cavity bridges;
+keep support material out of the small cross recess.
+
+Add one full-height plate-mount MX-style clicky switch with a cross stem.
+Push the switch into the square opening until the clips engage. Gently
+seat the dumpling on its stem. A metal split ring fits the side eyelet.
+The switch and ring are separate hardware, not printed parts.
+No wiring is required. Test switch fit, travel and eyelet strength before use.
+Adult desk object and souvenir prototype. Original geometry made for this collection.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-test('gallery ships eleven printable designs and a credited external design', () => {
+test('gallery ships twelve printable designs with local previews and colour downloads', () => {
   const manifest = resolve('public/singapore-products/catalog.json');
   assert.ok(existsSync(manifest), 'Gallery catalog is not generated yet');
   const products = JSON.parse(readFileSync(manifest, 'utf8'));
@@ -13,16 +13,16 @@ test('gallery ships eleven printable designs and a credited external design', ()
   assert.ok(products.some(p => p.id === 'tutu-keychain'));
   assert.ok(!products.some(p => /hdb-pencil-pot|dragon-playground-watch-holder|dragon-cable-rest|kopi-clip-cup|lapis-stack|lapis-bloom|tutu-touch/.test(p.id)));
   for (const clicker of products.filter(p => p.stl && p.id.endsWith('clicker'))) assert.ok(clicker.threemf?.endsWith('.3mf'));
-  const external = products.find(p => p.id === 'mini-dumpling-clicker');
-  assert.equal(external.status, 'Creator design');
-  assert.equal(external.creator, 'CritterCRAFT');
-  assert.equal(external.sourceUrl, 'https://makerworld.com/en/models/2856174-mini-dumpling-clicker-fidget-toy');
-  for (const field of ['stl', 'threemf', 'viewer', 'preview', 'blend']) assert.equal(external[field], undefined);
+  const dumpling = products.find(p => p.id === 'mini-dumpling-clicker');
+  assert.equal(dumpling.status, 'Printable prototype');
+  assert.ok(dumpling.threemf?.endsWith('.3mf'));
+  assert.ok(dumpling.stlParts?.endsWith('.zip'));
+  assert.equal(dumpling.sourceUrl, undefined);
   for (const removed of ['hdb-pencil-pot', 'dragon-playground-watch-holder']) {
     assert.ok(!existsSync(resolve('public/singapore-products', removed)));
   }
   const prints = products.filter(p => p.stl);
-  assert.equal(prints.length, 11);
+  assert.equal(prints.length, 12);
   for (const product of prints) {
     for (const asset of [product.viewer, product.preview, product.blend, product.stl, product.stlParts, product.threemf].filter(Boolean)) {
       assert.ok(asset.startsWith('/singapore-products/'), asset);

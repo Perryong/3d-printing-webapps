@@ -161,12 +161,18 @@
   },
   {
     "id": "mini-dumpling-clicker",
-    "title": "Mini Dumpling Clicker Fidget Toy",
-    "status": "Creator design",
-    "creator": "CritterCRAFT",
-    "sourceUrl": "https://makerworld.com/en/models/2856174-mini-dumpling-clicker-fidget-toy",
-    "description": "A miniature dumpling clicker in a steamer basket, with original and keychain versions. The creator provides single-colour and AMS multicolour print profiles.",
-    "printNote": "Uses a Cherry MX-style switch. Get the files, assembly instructions and print settings from CritterCRAFT on MakerWorld. Files remain on the creator’s page under their licence.",
-    "updated": true
+    "title": "Mini Dumpling Keycap Clicker",
+    "description": "An original twelve-fold dumpling nestled in a bamboo-style steamer. Press the pinched cream cap for a click, or add a split ring to carry a little dim sum with you.",
+    "dimensions": "41.4 × 37.2 mm base with eyelet · approx. 35.6 mm assembled height",
+    "status": "Printable prototype",
+    "updated": true,
+    "printNote": "Open the colour 3MF as a project in Bambu Studio. Match filaments 1–3 to light bamboo, dark bamboo and cream on your AMS Lite. Print the steamer and cap, then add one full-height MX-style clicky switch and an optional split ring. Test the switch fit, click travel and eyelet strength after printing.",
+    "stlLabel": "Print set · STL",
+    "stl": "/singapore-products/mini-dumpling-clicker/mini-dumpling-clicker.stl",
+    "blend": "/singapore-products/mini-dumpling-clicker/mini-dumpling-clicker.blend",
+    "preview": "/singapore-products/mini-dumpling-clicker/mini-dumpling-clicker.png",
+    "threemf": "/singapore-products/mini-dumpling-clicker/mini-dumpling-clicker.3mf",
+    "stlParts": "/singapore-products/mini-dumpling-clicker/mini-dumpling-stl-parts.zip",
+    "viewer": "/singapore-products/mini-dumpling-clicker/viewer.html"
   }
 ]

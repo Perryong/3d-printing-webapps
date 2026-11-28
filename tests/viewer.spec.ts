@@ -92,14 +92,20 @@ test('settings controls stay reachable without overlapping the viewer', async ({
 });
 
 
-test('creator design opens MakerWorld without local downloads', async ({ page }) => {
+test('original dumpling has colour downloads and opens in the workspace', async ({ page }) => {
   await page.goto('/singapore-gallery#mini-dumpling-clicker');
-  const card = page.getByRole('article', { name: 'Mini Dumpling Clicker Fidget Toy' });
+  const card = page.getByRole('article', { name: 'Mini Dumpling Keycap Clicker' });
   await expect(card).toBeInViewport();
-  await expect(card.getByText('By CritterCRAFT')).toBeVisible();
-  await expect(card.getByRole('link', { name: 'View files on MakerWorld' })).toHaveAttribute('href', 'https://makerworld.com/en/models/2856174-mini-dumpling-clicker-fidget-toy');
-  await expect(card.locator('iframe, a[download]')).toHaveCount(0);
+  await expect(card.locator('iframe')).toHaveAttribute('src', '/singapore-products/mini-dumpling-clicker/viewer.html');
+  await expect(card.getByRole('link', { name: /multipart 3MF/ })).toHaveAttribute('href', '/singapore-products/mini-dumpling-clicker/mini-dumpling-clicker.3mf');
+  await expect(card.getByRole('link', { name: /separate STL parts/ })).toHaveAttribute('href', '/singapore-products/mini-dumpling-clicker/mini-dumpling-stl-parts.zip');
+  await expect(card.getByRole('link', { name: /MakerWorld/ })).toHaveCount(0);
   await expect(page.getByRole('article')).toHaveCount(12);
-  await expect(page.getByRole('article', { name: 'Dragon Playground Watch Holder' })).toHaveCount(0);
-  await expect(page.getByRole('article', { name: 'HDB Block Pencil Pot' })).toHaveCount(0);
+  await card.getByRole('link', { name: /Open .* in print workspace/ }).click();
+  await expect(page.getByRole('combobox', { name: 'Selected file' }).locator('option:checked')).toHaveText('mini-dumpling-clicker.stl');
+  await expect(page.locator('.viewer-dimension').filter({hasText:'W 79.97 mm'})).toBeVisible();
+  await page.getByRole('link', { name: 'Back to collection' }).click();
+  await expect(page).toHaveURL(/#mini-dumpling-clicker$/);
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
 });
