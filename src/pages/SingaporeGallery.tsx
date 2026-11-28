@@ -75,6 +75,12 @@ export default function SingaporeGallery() {
                 <div className="sg-product-body">
                   <p className="sg-dimensions">{product.dimensions}</p>
                   <h3 id={`title-${product.id}`}>{product.title}</h3>
+                  {product.stl && (
+                    <Link className="sg-open-model" to={`/?product=${encodeURIComponent(product.id)}`}
+                      aria-label={`Open ${product.title} in print workspace`}>
+                      Open in print workspace <ArrowUpRight size={16} />
+                    </Link>
+                  )}
                   <div className="sg-downloads">
                     {product.threemf && <a href={product.threemf} download className="sg-stl" aria-label={`Download ${product.title} multipart 3MF`}><Download size={15} /> Colour parts · 3MF</a>}
                     {product.stlParts && <a href={product.stlParts} download aria-label={`Download ${product.title} separate STL parts`}>STL parts · ZIP <Download size={15} /></a>}
