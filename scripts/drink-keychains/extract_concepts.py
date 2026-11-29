@@ -26,7 +26,8 @@ deps=bpy.context.evaluated_depsgraph_get()
 products=[]
 for collection in bpy.data.collections:
     if not collection.get('type'):continue
-    objects=[o for o in collection.objects if not o.name.startswith(('Display disc','Metal split ring','Concept caption'))]
+    # The can keychains use a plain closed lid, without a pull-tab or its rivet.
+    objects=[o for o in collection.objects if not o.name.startswith(('Display disc','Metal split ring','Concept caption','Fixed pull-tab detail','Pull-tab rivet'))]
     # The solid cup or can establishes the local origin. Its base is 2 mm above the concept floor.
     body=next(o for o in objects if o.name.startswith(('Solid cup body','Solid drink body','Solid can body')))
     origin=Vector((body.location.x,body.location.y,2))
