@@ -21,6 +21,9 @@ for filename in ('product.json', 'iced-gem.json', 'pineapple-tart.json', 'ang-ku
 drinks = json.loads((Path(__file__).parent / 'drink-keychains' / 'catalog.json').read_text())
 order.extend(p['id'] for p in drinks)
 generated_products.update({p['id']: p for p in drinks})
+lamps = json.loads((Path(__file__).parent / 'rib-bulb-lamp' / 'catalog.json').read_text())
+order.extend(p['id'] for p in lamps)
+generated_products.update({p['id']: p for p in lamps})
 assert set(order) - generated_products.keys() <= products.keys(), 'Missing gallery exports'
 catalog = []
 for slug in order:

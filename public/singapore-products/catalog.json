@@ -199,5 +199,20 @@
     "blend": "/singapore-products/root-beer-can-keychain/root-beer-can-keychain.blend",
     "preview": "/singapore-products/root-beer-can-keychain/root-beer-can-keychain.png",
     "viewer": "/singapore-products/root-beer-can-keychain/viewer.html"
+  },
+  {
+    "id": "rib-bulb-lamp",
+    "title": "Rib Bulb Mood Lamp",
+    "description": "A pleated, bulb-shaped mood lamp that glows from a USB LED puck. The shade prints in vase mode in about 75 minutes.",
+    "dimensions": "121 × 121 × 162 mm · 3 parts + USB LED puck (Ø59.4 mm)",
+    "status": "Test print",
+    "updated": true,
+    "printNote": "Parts ZIP: print the puck fit test first, then the base (dark PLA), diffuser and shade (white PLA). Print the shade in spiral vase mode with 0.6 mm line width and 0 bottom layers. Sliced Bambu Lab A1 files are included. Needs the Ø59.4 × 8 mm USB LED puck kit (not included). Fit and glow have not been physically tested.",
+    "stl": "/singapore-products/rib-bulb-lamp/rib-bulb-lamp.stl",
+    "stlLabel": "Assembled STL",
+    "stlParts": "/singapore-products/rib-bulb-lamp/rib-bulb-lamp-parts.zip",
+    "blend": "/singapore-products/rib-bulb-lamp/rib-bulb-lamp.blend",
+    "preview": "/singapore-products/rib-bulb-lamp/rib-bulb-lamp.png",
+    "viewer": "/singapore-products/rib-bulb-lamp/viewer.html"
   }
 ]
