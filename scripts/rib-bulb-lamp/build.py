@@ -19,10 +19,10 @@ SRC = ROOT / "concepts/lamp-rib-bulb"
 SLUG = "rib-bulb-lamp"
 TITLE = "Rib Bulb Mood Lamp"
 OUT = ROOT / "public/singapore-products" / SLUG
-PARTS = [  # file, viewer label, colour
+PARTS = [  # file, viewer label, colour (display shade: hollow, open top; the vase-mode file stays solid for slicing)
     ("rib-bulb-base.stl", "Base", "#2A2B2E"),
     ("rib-bulb-diffuser.stl", "Diffuser", "#FFF8EE"),
-    ("rib-bulb-shade-vase-mode.stl", "Shade", "#F3D9C8"),
+    ("rib-bulb-shade-display.stl", "Shade", "#F3D9C8"),
 ]
 
 
@@ -55,7 +55,7 @@ def main():
     write_viewer(OUT, SLUG, TITLE, payload)
 
     with zipfile.ZipFile(OUT / f"{SLUG}-parts.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for f in ["rib-bulb-puck-fit-test.stl", *(p[0] for p in PARTS), "README.md"]:
+        for f in ["rib-bulb-puck-fit-test.stl", "rib-bulb-base.stl", "rib-bulb-diffuser.stl", "rib-bulb-shade-vase-mode.stl", "README.md"]:
             z.write(SRC / f, f)
         for f in sorted((SRC / "sliced").glob("*/*.gcode.3mf")):
             z.write(f, f"bambu-a1-sliced/{f.name}")
