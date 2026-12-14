@@ -229,5 +229,20 @@
     "blend": "/singapore-products/soft-twist-lamp/soft-twist-lamp.blend",
     "preview": "/singapore-products/soft-twist-lamp/soft-twist-lamp.png",
     "viewer": "/singapore-products/soft-twist-lamp/viewer.html"
+  },
+  {
+    "id": "rib-column-lamp",
+    "title": "Rib Column Mood Lamp",
+    "description": "A straight fluted column of warm light on a wood-tone base. Same USB LED puck and base as the rib bulb; the shade has no overhangs and prints in vase mode in about 80 minutes.",
+    "dimensions": "78 × 78 × 172 mm · 3 parts + USB LED puck (Ø59.4 mm)",
+    "status": "Test print",
+    "updated": true,
+    "printNote": "Parts ZIP: print the puck fit test first, then the base (dark PLA), diffuser and shade (white PLA). Print the shade in spiral vase mode with 0.6 mm line width and 0 bottom layers. Sliced Bambu Lab A1 files are included. Needs the Ø59.4 × 8 mm USB LED puck kit (not included). Fit and glow have not been physically tested.",
+    "stl": "/singapore-products/rib-column-lamp/rib-column-lamp.stl",
+    "stlLabel": "Assembled STL",
+    "stlParts": "/singapore-products/rib-column-lamp/rib-column-lamp-parts.zip",
+    "blend": "/singapore-products/rib-column-lamp/rib-column-lamp.blend",
+    "preview": "/singapore-products/rib-column-lamp/rib-column-lamp.png",
+    "viewer": "/singapore-products/rib-column-lamp/viewer.html"
   }
 ]

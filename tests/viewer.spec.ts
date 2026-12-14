@@ -100,7 +100,7 @@ test('original dumpling has colour downloads and opens in the workspace', async 
   await expect(card.getByRole('link', { name: /multipart 3MF/ })).toHaveAttribute('href', '/singapore-products/mini-dumpling-clicker/mini-dumpling-clicker.3mf');
   await expect(card.getByRole('link', { name: /separate STL parts/ })).toHaveAttribute('href', '/singapore-products/mini-dumpling-clicker/mini-dumpling-stl-parts.zip');
   await expect(card.getByRole('link', { name: /MakerWorld/ })).toHaveCount(0);
-  await expect(page.getByRole('article')).toHaveCount(16);
+  await expect(page.getByRole('article')).toHaveCount(17);
   await card.getByRole('link', { name: /Open .* in print workspace/ }).click();
   await expect(page.getByRole('combobox', { name: 'Selected file' }).locator('option:checked')).toHaveText('mini-dumpling-clicker.stl');
   await expect(page.locator('.viewer-dimension').filter({hasText:'W 79.97 mm'})).toBeVisible();
@@ -136,7 +136,7 @@ test('drink keychains have downloads and open the matching STL', async ({ page }
 });
 
 test('mood lamps have parts download and open the assembled STL', async ({ page }) => {
-  for (const [id, title] of [['rib-bulb-lamp', 'Rib Bulb Mood Lamp'], ['soft-twist-lamp', 'Soft Twist Mood Lamp']]) {
+  for (const [id, title] of [['rib-bulb-lamp', 'Rib Bulb Mood Lamp'], ['soft-twist-lamp', 'Soft Twist Mood Lamp'], ['rib-column-lamp', 'Rib Column Mood Lamp']]) {
     await page.goto(`/singapore-gallery#${id}`);
     const card = page.getByRole('article', { name: title, exact: true });
     await expect(card).toBeInViewport();

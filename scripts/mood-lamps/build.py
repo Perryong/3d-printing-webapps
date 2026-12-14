@@ -27,6 +27,9 @@ LAMPS = [  # display shade: hollow, open top; the vase-mode shade in the ZIP sta
     dict(slug="soft-twist-lamp", title="Soft Twist Mood Lamp", src=ROOT / "concepts/lamp-soft-twist", shade="soft-twist-shade",
          render="soft-twist-v1.png", colour="#C9D8C2", dimensions="91 × 91 × 172 mm · 3 parts + USB LED puck (Ø59.4 mm)",
          description="A slim, softly barrelled mood lamp whose ribs twist gently upward. Same USB LED puck and base as the rib bulb; the shade prints in vase mode in about 75 minutes."),
+    dict(slug="rib-column-lamp", title="Rib Column Mood Lamp", src=ROOT / "concepts/lamp-rib-column", shade="rib-column-shade",
+         render="rib-column-v1.png", colour="#F4ECDF", base="#8C6239", dimensions="78 × 78 × 172 mm · 3 parts + USB LED puck (Ø59.4 mm)",
+         description="A straight fluted column of warm light on a wood-tone base. Same USB LED puck and base as the rib bulb; the shade has no overhangs and prints in vase mode in about 80 minutes."),
 ]
 
 def read_stl(path):
@@ -48,7 +51,7 @@ def build(lamp):
     slug, src = lamp["slug"], lamp["src"]
     out = ROOT / "public/singapore-products" / slug
     out.mkdir(parents=True, exist_ok=True)
-    parts = [(SHARED / "rib-bulb-base.stl", "Base", "#2A2B2E"), (SHARED / "rib-bulb-diffuser.stl", "Diffuser", "#FFF8EE"),
+    parts = [(SHARED / "rib-bulb-base.stl", "Base", lamp.get("base", "#2A2B2E")), (SHARED / "rib-bulb-diffuser.stl", "Diffuser", "#FFF8EE"),
              (src / f"{lamp['shade']}-display.stl", "Shade", lamp["colour"])]
     meshes = [read_stl(f) for f, _, _ in parts]
     write_stl(out / f"{slug}.stl", np.concatenate(meshes))  # assembled, for preview and the print workspace
