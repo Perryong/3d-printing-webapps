@@ -214,5 +214,20 @@
     "blend": "/singapore-products/rib-bulb-lamp/rib-bulb-lamp.blend",
     "preview": "/singapore-products/rib-bulb-lamp/rib-bulb-lamp.png",
     "viewer": "/singapore-products/rib-bulb-lamp/viewer.html"
+  },
+  {
+    "id": "soft-twist-lamp",
+    "title": "Soft Twist Mood Lamp",
+    "description": "A slim, softly barrelled mood lamp whose ribs twist gently upward. Same USB LED puck and base as the rib bulb; the shade prints in vase mode in about 75 minutes.",
+    "dimensions": "91 × 91 × 172 mm · 3 parts + USB LED puck (Ø59.4 mm)",
+    "status": "Test print",
+    "updated": true,
+    "printNote": "Parts ZIP: print the puck fit test first, then the base (dark PLA), diffuser and shade (white PLA). Print the shade in spiral vase mode with 0.6 mm line width and 0 bottom layers. Sliced Bambu Lab A1 files are included. Needs the Ø59.4 × 8 mm USB LED puck kit (not included). Fit and glow have not been physically tested.",
+    "stl": "/singapore-products/soft-twist-lamp/soft-twist-lamp.stl",
+    "stlLabel": "Assembled STL",
+    "stlParts": "/singapore-products/soft-twist-lamp/soft-twist-lamp-parts.zip",
+    "blend": "/singapore-products/soft-twist-lamp/soft-twist-lamp.blend",
+    "preview": "/singapore-products/soft-twist-lamp/soft-twist-lamp.png",
+    "viewer": "/singapore-products/soft-twist-lamp/viewer.html"
   }
 ]
