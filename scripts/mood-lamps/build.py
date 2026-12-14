@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/kopitiam-clicker"))
 from viewer import write_viewer  # noqa: E402
 
+# The viewer lights side faces at only 32-52% and clamps after, so a colour above 1 makes the shade read as lit.
+GLOW = 1.8
 SHARED = ROOT / "concepts/lamp-rib-bulb"  # base, diffuser and puck fit test are shared by every shade
 NOTE = ("Parts ZIP: print the puck fit test first, then the base (dark PLA), diffuser and shade (white PLA). "
         "Print the shade in spiral vase mode with 0.6 mm line width and 0 bottom layers. "
@@ -61,7 +63,7 @@ def build(lamp):
         verts, idx = np.unique(tris.round(4), axis=0, return_inverse=True)
         payload.append(dict(part=label, bedOffset=[0, 0, 0], vertices=verts.tolist(),
                             triangles=idx.reshape(-1, 3).tolist(),
-                            color=[int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]))
+                            color=[int(colour[i:i + 2], 16) / 255 * (GLOW if label == "Shade" else 1) for i in (1, 3, 5)]))
     write_viewer(out, slug, lamp["title"], payload)
 
     with zipfile.ZipFile(out / f"{slug}-parts.zip", "w", zipfile.ZIP_DEFLATED) as z:
