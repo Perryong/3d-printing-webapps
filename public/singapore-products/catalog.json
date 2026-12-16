@@ -260,5 +260,21 @@
     "threemf": "/singapore-products/shophouse-clicker/shophouse-clicker.3mf",
     "stlParts": "/singapore-products/shophouse-clicker/shophouse-stl-parts.zip",
     "viewer": "/singapore-products/shophouse-clicker/viewer.html"
+  },
+  {
+    "id": "merlion-clicker",
+    "title": "Merlion Keycap Clicker",
+    "description": "An original, stylised Merlion rising from a wave: lion head with a scalloped mane, a scaled fish body and a tail curling up behind, with white spray arcing from its mouth. Press the Merlion for a click.",
+    "dimensions": "40.4 × 36 mm base · approx. 50 mm assembled height",
+    "status": "Printable prototype",
+    "updated": true,
+    "printNote": "Open the colour 3MF as a project in Bambu Studio. Match filaments 1–3 to white, water blue and stone grey on your AMS Lite. Print the base flat and the Merlion upright; the project turns on tree supports for the chin, snout and water spout. Add one full-height MX-style clicky switch and an optional split ring. Switch fit, click travel and spout strength have not been physically tested.",
+    "stlLabel": "Print set · STL",
+    "stl": "/singapore-products/merlion-clicker/merlion-clicker.stl",
+    "blend": "/singapore-products/merlion-clicker/merlion-clicker.blend",
+    "preview": "/singapore-products/merlion-clicker/merlion-clicker.png",
+    "threemf": "/singapore-products/merlion-clicker/merlion-clicker.3mf",
+    "stlParts": "/singapore-products/merlion-clicker/merlion-stl-parts.zip",
+    "viewer": "/singapore-products/merlion-clicker/viewer.html"
   }
 ]

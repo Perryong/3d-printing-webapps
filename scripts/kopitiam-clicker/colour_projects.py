@@ -157,7 +157,7 @@ def export_gallery_set(folder, slug, title, objects, originals, glow=1):
             payload.append(dict(part=name, bedOffset=(np.array([x, y, 0]) - display).tolist(),
                                 vertices=np.round(data.vert_properties[unique, :3] + display, 5).tolist(),
                                 triangles=inverse.reshape(-1, 3).tolist(),
-                                color=[int(colour[i:i+2], 16) / 255 * glow for i in (1, 3, 5)]))
+                                color=[int(colour[i:i+2], 16) / 255 * glow for i in (1, 3, 5)], glow=glow))
     bed = mf.Manifold.compose(solids)
     assert len(bed.decompose()) == len(objects)
     (folder / (slug + ".stl")).write_bytes(stl(bed))

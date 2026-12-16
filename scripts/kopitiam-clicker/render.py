@@ -37,7 +37,7 @@ for part in dict.fromkeys(group["part"] for group in payload):
     vertices, faces, indices, materials = [], [], [], []
     lookup = {}
     for group in (g for g in payload if g["part"] == part):
-        materials.append(material(part + " finish", group["color"]))
+        materials.append(material(part + " finish", [c / group.get("glow", 1) for c in group["color"]]))
         remap = []
         for point in group["vertices"]:
             key = tuple(point)
@@ -87,6 +87,9 @@ scene.world = bpy.data.worlds.new("Soft studio")
 scene.world.color = (0.34, 0.34, 0.34)
 single_cap = len(objects) == 2
 target = Vector((0, 0, 17) if single_cap else (17, 0, 13))
+tall = max(v[2] for g in payload for v in g["vertices"]) > 40
+if tall:  # tall caps such as the Merlion: frame the whole figure
+    target = Vector((0, 0, 25))
 for loc, energy, size in [
     ((-35, -70, 105), 165000, 85),
     ((75, 45, 95), 160000, 65),
@@ -102,7 +105,7 @@ bpy.ops.object.camera_add(location=(52, -140, 90))
 camera = bpy.context.object
 camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
 camera.data.type = "ORTHO"
-camera.data.ortho_scale = 75 if single_cap else 99
+camera.data.ortho_scale = 95 if tall else 75 if single_cap else 99
 scene.camera = camera
 scene.render.engine = "CYCLES"
 scene.cycles.samples = 32

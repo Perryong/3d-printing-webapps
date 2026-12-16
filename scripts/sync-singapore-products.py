@@ -15,7 +15,7 @@ styles = '''<style>:root{--font-size-base:12px;--foreground:#253b35;--muted-fore
 </style>'''
 products = {p['id']: p for p in json.loads((source / 'gallery-assets.json').read_text())}
 generated_products = {}
-for filename in ('product.json', 'iced-gem.json', 'pineapple-tart.json', 'ang-ku-kueh.json', 'mini-dumpling.json', 'shophouse.json'):
+for filename in ('product.json', 'iced-gem.json', 'pineapple-tart.json', 'ang-ku-kueh.json', 'mini-dumpling.json', 'shophouse.json', 'merlion.json'):
     clicker = json.loads((Path(__file__).parent / 'kopitiam-clicker' / filename).read_text())
     generated_products[clicker['id']] = clicker
 drinks = json.loads((Path(__file__).parent / 'drink-keychains' / 'catalog.json').read_text())
@@ -24,7 +24,7 @@ generated_products.update({p['id']: p for p in drinks})
 lamps = json.loads((Path(__file__).parent / 'mood-lamps' / 'catalog.json').read_text())
 order.extend(p['id'] for p in lamps)
 generated_products.update({p['id']: p for p in lamps})
-order.append('shophouse-clicker')
+order.extend(['shophouse-clicker', 'merlion-clicker'])
 assert set(order) - generated_products.keys() <= products.keys(), 'Missing gallery exports'
 catalog = []
 for slug in order:
