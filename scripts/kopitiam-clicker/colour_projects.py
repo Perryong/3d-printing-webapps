@@ -139,7 +139,8 @@ def export_project(folder, slug, objects, palette, *, supported_object=None):
         (folder / (slug + ".3mf")).write_bytes((tmp / "project.3mf").read_bytes())
 
 
-def export_gallery_set(folder, slug, title, objects, originals):
+def export_gallery_set(folder, slug, title, objects, originals, glow=1):
+    # glow > 1 lifts viewer colours; the shared shader lights side faces at only 32-52%.
     payload, solids = [], []
     bed_xy = [(0, 0), (42, 0), (0, 38)]
     display_xyz = [(0, 0, 0), (0, 0, 17.1), (40, 0, 0)]
@@ -156,7 +157,7 @@ def export_gallery_set(folder, slug, title, objects, originals):
             payload.append(dict(part=name, bedOffset=(np.array([x, y, 0]) - display).tolist(),
                                 vertices=np.round(data.vert_properties[unique, :3] + display, 5).tolist(),
                                 triangles=inverse.reshape(-1, 3).tolist(),
-                                color=[int(colour[i:i+2], 16) / 255 for i in (1, 3, 5)]))
+                                color=[int(colour[i:i+2], 16) / 255 * glow for i in (1, 3, 5)]))
     bed = mf.Manifold.compose(solids)
     assert len(bed.decompose()) == len(objects)
     (folder / (slug + ".stl")).write_bytes(stl(bed))

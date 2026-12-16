@@ -180,7 +180,7 @@ def main():
     folder = GALLERY / slug
     folder.mkdir(exist_ok=True)
     export_gallery_set(folder, slug, product["title"], objects,
-                       {"Shop base": base_solid, "Pink upper floor": pink, "Jade upper floor": jade})
+                       {"Shop base": base_solid, "Pink upper floor": pink, "Jade upper floor": jade}, glow=1.9)
     export_project(folder, slug, objects, [CREAM, TERRA, PINK, JADE])
     guide = """ORIGINAL SHOPHOUSE CLICKER
 Print the shop base and either upper floor at 100% scale, in millimetres.
