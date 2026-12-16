@@ -100,7 +100,7 @@ test('original dumpling has colour downloads and opens in the workspace', async 
   await expect(card.getByRole('link', { name: /multipart 3MF/ })).toHaveAttribute('href', '/singapore-products/mini-dumpling-clicker/mini-dumpling-clicker.3mf');
   await expect(card.getByRole('link', { name: /separate STL parts/ })).toHaveAttribute('href', '/singapore-products/mini-dumpling-clicker/mini-dumpling-stl-parts.zip');
   await expect(card.getByRole('link', { name: /MakerWorld/ })).toHaveCount(0);
-  await expect(page.getByRole('article')).toHaveCount(17);
+  await expect(page.getByRole('article')).toHaveCount(18);
   await card.getByRole('link', { name: /Open .* in print workspace/ }).click();
   await expect(page.getByRole('combobox', { name: 'Selected file' }).locator('option:checked')).toHaveText('mini-dumpling-clicker.stl');
   await expect(page.locator('.viewer-dimension').filter({hasText:'W 79.97 mm'})).toBeVisible();
@@ -146,4 +146,16 @@ test('mood lamps have parts download and open the assembled STL', async ({ page 
     await expect(page.getByRole('combobox', { name: 'Selected file' }).locator('option:checked')).toHaveText(`${id}.stl`);
     await expect(page.locator('.viewer-dimension').first()).toBeVisible();
   }
+});
+
+test('shophouse clicker has colour downloads and opens in the workspace', async ({ page }) => {
+  await page.goto('/singapore-gallery#shophouse-clicker');
+  const card = page.getByRole('article', { name: 'Shophouse Keycap Clicker' });
+  await expect(card).toBeInViewport();
+  await expect(card.locator('iframe')).toHaveAttribute('src', '/singapore-products/shophouse-clicker/viewer.html');
+  await expect(card.getByRole('link', { name: /multipart 3MF/ })).toHaveAttribute('href', '/singapore-products/shophouse-clicker/shophouse-clicker.3mf');
+  await expect(card.getByRole('link', { name: /separate STL parts/ })).toHaveAttribute('href', '/singapore-products/shophouse-clicker/shophouse-stl-parts.zip');
+  await card.getByRole('link', { name: /Open .* in print workspace/ }).click();
+  await expect(page.getByRole('combobox', { name: 'Selected file' }).locator('option:checked')).toHaveText('shophouse-clicker.stl');
+  await expect(page.locator('.viewer-dimension').first()).toBeVisible();
 });

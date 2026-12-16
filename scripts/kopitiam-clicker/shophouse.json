@@ -1,0 +1,16 @@
+{
+  "id": "shophouse-clicker",
+  "title": "Shophouse Keycap Clicker",
+  "description": "An original two-storey Singapore shophouse. Press the tiled roof for a click. Two upper floors fit the same shop, so you can spot the differences: pink with arched windows, or jade with bougainvillea on the sills. A ginger cat naps on the five-foot way, and the bases slide together to build a street.",
+  "dimensions": "29.2 × 36.3 mm base with eyelet · approx. 38.3 mm assembled height",
+  "status": "Printable prototype",
+  "updated": true,
+  "printNote": "Open the colour 3MF as a project in Bambu Studio. Match filaments 1–4 to cream, terracotta, pink and jade on your AMS Lite. Print the base flat and each upper floor roof-up. The facades have many colour changes per layer, so expect long prints and extra purge waste; any single colour also works. Add one full-height MX-style clicky switch and an optional split ring. Switch fit, click travel, the pillar slides and the dovetail have not been physically tested.",
+  "stlLabel": "Print set · STL",
+  "stl": "/singapore-products/shophouse-clicker/shophouse-clicker.stl",
+  "blend": "/singapore-products/shophouse-clicker/shophouse-clicker.blend",
+  "preview": "/singapore-products/shophouse-clicker/shophouse-clicker.png",
+  "threemf": "/singapore-products/shophouse-clicker/shophouse-clicker.3mf",
+  "stlParts": "/singapore-products/shophouse-clicker/shophouse-stl-parts.zip",
+  "viewer": "/singapore-products/shophouse-clicker/viewer.html"
+}
